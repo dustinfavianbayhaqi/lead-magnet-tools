@@ -173,8 +173,8 @@ label.chip:has(input:checked){background:var(--blue);border-color:var(--blue);co
       <div class="f"><label for="kota">Domisili sekarang</label><input id="kota" placeholder="Contoh: Surabaya Barat"></div>
       <label class="consent"><input type="checkbox" id="ok"> Saya bersedia dihubungi via WhatsApp untuk info properti yang sesuai hasil simulasi ini.</label>
       <div class="err" id="err" hidden></div>
-      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Kirim & buka checklist</a>
-      <div class="small">Tombol ini membuka WhatsApp dengan pesan berisi hasil simulasimu. Datamu hanya dipakai untuk menghubungimu soal properti.</div>
+      <button class="btn" id="send" type="button">Buka checklist gratis</button>
+      <div class="small">Checklist langsung terbuka setelah kamu klik. Nanti aku hubungi lewat WhatsApp untuk bantu cari rumah yang cocok. Datamu hanya dipakai untuk menghubungimu soal properti.</div>
     </div>
   </div>
 </section>
@@ -318,18 +318,6 @@ const calc=()=>{
 
   const score=(months<=6&&dp>=hi*CONFIG.DP_MIN)?1:months<=12?2:3;
   last={v,inc,dp,hi,lo,realCic,score,fit};
-  const msg=`Halo, aku ${v.nama||"-"} dari ${v.kota||"-"}. Barusan cek kemampuan beli rumah:
-• Penghasilan: ${OPT.inc[v.inc][0]}
-• Cicilan lain: ${OPT.debt[v.debt][0]}
-• DP siap: ${OPT.dp[v.dp][0]}
-• Tenor: ${v.tenor} tahun
-• Target beli: ${OPT.when[v.when][0]}
-• Area: ${area}
-• Untuk: ${v.forwho}
-• Hasil: rumah ${rp(lo)} – ${rp(hi)}, cicilan ± ${rp(realCic)}/bln
-Boleh minta info project yang cocok dan Checklist Survei Rumah Pertama?
-#CKB${score}`;
-  $("send").href="https://wa.me/"+CONFIG.WA+"?text="+encodeURIComponent(msg);
   $("asumsi").textContent=`Asumsi simulasi: bunga rata-rata ${CONFIG.BUNGA}% per tahun selama tenor, total cicilan maksimal ${Math.round(CONFIG.DSR*100)}% penghasilan, DP minimal ${Math.round(CONFIG.DP_MIN*100)}%, pajak & biaya KPR sekitar ${Math.round(CONFIG.BIAYA*100)}% dari harga rumah. Penghasilan dan DP dihitung dari nilai tengah rentang yang dipilih.`;
 };
 
@@ -338,16 +326,23 @@ try{if(localStorage.getItem("ckb_open")==="1")unlock()}catch(e){}
 
 $("calc").addEventListener("change",calc);
 for(const k of ["nama","wa","kota"])$(k).addEventListener("input",calc);
-$("send").addEventListener("click",e=>{
-  const v=val(),err=$("err");
+$("send").addEventListener("click",async()=>{
+  const v=val(),err=$("err"),btn=$("send");
   const digits=v.wa.replace(/\D/g,"");
   let m="";
   if(!v.nama)m="Isi nama panggilanmu dulu ya.";
   else if(digits.length<10)m="Nomor WhatsApp-nya belum lengkap.";
   else if(!$("ok").checked)m="Centang persetujuan dihubungi via WhatsApp dulu ya.";
-  if(m){e.preventDefault();err.hidden=false;err.textContent=m;return}
-  err.hidden=true;
-  try{fetch(CONFIG.SUPABASE_URL+"/rest/v1/leads",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_KEY,Prefer:"return=minimal"},body:JSON.stringify({nama:v.nama.slice(0,80),wa:digits,domisili:v.kota.slice(0,120),penghasilan:OPT.inc[v.inc][0],cicilan_lain:OPT.debt[v.debt][0],dp:OPT.dp[v.dp][0],tenor:v.tenor,target_beli:OPT.when[v.when][0],area:OPT.area[v.area][0],untuk:v.forwho,budget_maks:last.hi,skor:last.score})}).catch(()=>{})}catch(x){}
+  if(m){err.hidden=false;err.textContent=m;return}
+  err.hidden=true;btn.disabled=true;btn.textContent="Mengirim...";
+  try{
+    const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/leads",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_KEY,Prefer:"return=minimal"},body:JSON.stringify({nama:v.nama.slice(0,80),wa:digits,domisili:v.kota.slice(0,120),penghasilan:OPT.inc[v.inc][0],cicilan_lain:OPT.debt[v.debt][0],dp:OPT.dp[v.dp][0],tenor:v.tenor,target_beli:OPT.when[v.when][0],area:OPT.area[v.area][0],untuk:v.forwho,budget_maks:last.hi,skor:last.score})});
+    if(!res.ok)throw new Error(res.status);
+  }catch(x){
+    btn.disabled=false;btn.textContent="Buka checklist gratis";
+    err.hidden=false;err.textContent="Data belum terkirim. Cek koneksi internetmu lalu coba lagi ya.";return;
+  }
+  btn.textContent="Terkirim, checklist sudah terbuka";
   unlock();
   setTimeout(()=>$("ck").scrollIntoView({behavior:"smooth"}),300);
 });
