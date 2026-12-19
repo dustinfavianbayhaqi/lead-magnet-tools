@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek kemampuan beli rumah</title>
+<meta name="claude:search" content="Landing page kalkulator kemampuan beli rumah untuk pembeli rumah pertama. Pengunjung memilih penghasilan, DP, tenor dan area, lalu melihat estimasi harga rumah, cicilan dan rekomendasi project. Setelah mengisi nama dan WhatsApp, mereka mendapat checklist survei rumah pertama. Mirip simulasi KPR dan lead magnet properti, dengan warna biru kobalt dan aksen koral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1030);--ink:light-dark(#0d1330,#eef1ff);--soft:light-dark(#4a5275,#aab3db);--blue:#2340ff;--sky:light-dark(#e9edff,#151c4a);--coral:#ff6a3d;--card:light-dark(#ffffff,#121a45);--line:light-dark(#d9def3,#2a3470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.small{font-size:13px;color:var(--soft)}
+select,input{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,label.chip:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--coral);color:#1a0a04;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.who{font-size:14px;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800}
+.hero p.lead{font-size:18px;max-width:30em;margin:16px 0 0;opacity:.92}
+.house{width:100%;max-width:460px;margin-top:28px;display:block}
+.calc{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(5,10,60,.35)}
+.calc h3{font-size:22px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px}
+.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+label.chip{position:relative;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-weight:500;font-size:15px}
+label.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+label.chip:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.house{display:none}}
+@media(max-width:460px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="who">@pemudaproperti · Bantu Generasi Muda Punya Rumah Pertama</div>
+      <h1>Sebenarnya kamu mampu beli rumah harga berapa?</h1>
+      <p class="lead">Isi 6 pertanyaan singkat. Kamu langsung tahu kisaran harga rumah yang aman, perkiraan cicilan, dan project di Surabaya–Sidoarjo yang masuk budget.</p>
+      <svg class="house" viewBox="0 0 460 300" aria-hidden="true">
+        <ellipse cx="230" cy="282" rx="210" ry="14" fill="#1529c9"/>
+        <rect x="60" y="250" width="340" height="30" rx="6" fill="#1a31e0"/>
+        <circle cx="388" cy="150" r="46" fill="#6ad08f"/><circle cx="410" cy="176" r="34" fill="#4fb977"/><rect x="392" y="190" width="10" height="70" fill="#1529c9"/>
+        <rect x="96" y="132" width="230" height="122" fill="#f4f6ff"/>
+        <rect x="96" y="132" width="230" height="14" fill="#d3d9ff"/>
+        <path d="M78 140 L211 54 L344 140 Z" fill="#ff6a3d"/>
+        <path d="M211 54 L344 140 L320 140 L211 72 Z" fill="#e0532a"/>
+        <rect x="190" y="182" width="46" height="72" rx="4" fill="#0d1330"/>
+        <circle cx="228" cy="220" r="3" fill="#ff6a3d"/>
+        <rect x="118" y="166" width="50" height="40" rx="4" fill="#9fb0ff"/><path d="M143 166v40M118 186h50" stroke="#f4f6ff" stroke-width="4"/>
+        <rect x="256" y="166" width="50" height="40" rx="4" fill="#9fb0ff"/><path d="M281 166v40M256 186h50" stroke="#f4f6ff" stroke-width="4"/>
+        <rect x="292" y="70" width="22" height="46" fill="#0d1330"/>
+        <path d="M200 254 L182 282 H244 L226 254 Z" fill="#c9d1ff"/>
+        <g transform="translate(18 58)"><rect width="118" height="50" rx="14" fill="#fff"/><text x="16" y="22" font-family="Inter" font-size="12" fill="#4a5275">Cicilan</text><text x="16" y="40" font-family="Archivo" font-weight="800" font-size="16" fill="#0d1330">≤ 30% gaji</text></g>
+      </svg>
+    </div>
+
+    <form class="calc" id="calc" onsubmit="return false">
+      <h3>Isi kondisimu sekarang</h3>
+      <div class="grid2">
+        <div class="f full"><label for="inc">Penghasilan per bulan (gabungan kamu + pasangan, kalau berdua)</label><select id="inc"></select></div>
+        <div class="f"><label for="debt">Cicilan lain per bulan</label><select id="debt"></select></div>
+        <div class="f"><label for="dp">Dana DP yang sudah siap</label><select id="dp"></select></div>
+        <div class="f full"><label>Tenor KPR</label><div class="chips" id="tenor"></div></div>
+        <div class="f"><label for="when">Kapan target beli?</label><select id="when"></select></div>
+        <div class="f"><label for="area">Area incaran</label><select id="area"></select></div>
+        <div class="f full"><label>Rumahnya untuk siapa?</label><div class="chips" id="forwho"></div></div>
+      </div>
+    </form>
+  </div>
+</header>
+
+<style>
+.res .wrap{display:grid;gap:28px}
+.big{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(38px,7vw,72px);line-height:1;color:var(--blue);margin-top:10px}
+:root[data-theme=dark] .big{color:#8fa0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8fa0ff}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink)}
+.facts div{padding:16px 16px 4px 0}
+.facts b{display:block;font-family:Archivo,Inter,sans-serif;font-size:26px}
+.scale{position:relative;margin-top:8px}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;font-size:13px;font-weight:600}
+.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.pin{position:absolute;top:-30px;transform:translateX(-50%);background:var(--coral);color:#1a0a04;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-36px;width:3px;height:40px;background:var(--coral);transform:translateX(-50%)}
+.warn{background:var(--sky);border-radius:14px;padding:14px 16px}
+</style>
+<section class="band res" id="hasil">
+  <div class="wrap">
+    <div>
+      <div class="small" style="font-size:15px">Rumah yang realistis buat kondisimu</div>
+      <div class="big" id="range"></div>
+      <p id="say" style="max-width:44em;margin:14px 0 0"></p>
+    </div>
+    <div class="facts">
+      <div><span class="small">Perkiraan cicilan</span><b id="fCic"></b></div>
+      <div><span class="small">Pinjaman KPR</span><b id="fLoan"></b></div>
+      <div><span class="small">DP yang dipakai</span><b id="fDp"></b></div>
+      <div><span class="small">Siapkan juga untuk pajak & biaya KPR</span><b id="fFee"></b></div>
+    </div>
+    <div class="scale" style="margin-top:28px">
+      <div class="pin" id="pin"></div>
+      <div class="bar">
+        <span style="flex:1;background:var(--sky)">Di bawah 500 jt</span>
+        <span style="flex:1;background:#c9d1ff;color:#0d1330">500 jt–1 M</span>
+        <span style="flex:2;background:#8fa0ff;color:#0d1330">1–2 M</span>
+        <span style="flex:2;background:var(--blue);color:#fff">2 M ke atas</span>
+      </div>
+      <div class="ticks"><span>Rp 0</span><span>Rp 1 M</span><span>Rp 2 M</span><span>Rp 3 M+</span></div>
+    </div>
+    <p class="warn" id="warn" hidden></p>
+  </div>
+</section>
+
+<style>
+.recs{background:var(--sky)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sky)}
+.tag.p{background:var(--coral);color:#1a0a04}
+.card h3{font-size:22px}
+.card .price{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:20px;color:var(--blue)}
+:root[data-theme=dark] .card .price{color:#8fa0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card .price{color:#8fa0ff}}
+</style>
+<section class="band recs">
+  <div class="wrap">
+    <h2>Project yang masuk budget-mu</h2>
+    <p class="small" style="margin:8px 0 0">Contoh data, ganti dengan project asli sebelum dibagikan.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.lead2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead2 ul{padding-left:20px;margin:16px 0 0}
+.lead2 li{margin-bottom:6px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--blue)}
+.err{color:#d23a12;font-weight:600;font-size:14px}
+@media(max-width:820px){.lead2 .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lead2" id="form">
+  <div class="wrap">
+    <div>
+      <h2>Mau rincian lengkapnya? Gratis.</h2>
+      <p style="margin:14px 0 0">Isi nama dan WhatsApp-mu. Kamu langsung dapat:</p>
+      <ul>
+        <li>Checklist Survei Rumah Pertama, 27 poin yang wajib dicek sebelum booking</li>
+        <li>Pricelist dan promo terbaru project yang cocok, dikirim via WhatsApp</li>
+        <li>Simulasi KPR detail per bank, kalau kamu mau</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="f"><label for="nama">Nama panggilan</label><input id="nama" autocomplete="given-name" placeholder="Contoh: Dimas"></div>
+      <div class="f"><label for="wa">Nomor WhatsApp</label><input id="wa" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx"></div>
+      <div class="f"><label for="kota">Domisili sekarang</label><input id="kota" placeholder="Contoh: Surabaya Barat"></div>
+      <label class="consent"><input type="checkbox" id="ok"> Saya bersedia dihubungi via WhatsApp untuk info properti yang sesuai hasil simulasi ini.</label>
+      <div class="err" id="err" hidden></div>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Kirim & buka checklist</a>
+      <div class="small">Tombol ini membuka WhatsApp dengan pesan berisi hasil simulasimu. Datamu hanya dipakai untuk menghubungimu soal properti.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ck{background:var(--blue);color:#fff}
+.ck .wrap{position:relative}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:22px}
+.grp{background:var(--card);color:var(--ink);border-radius:20px;padding:20px}
+.grp h3{font-size:19px;margin-bottom:10px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.it input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--blue)}
+.it:has(input:checked) span{text-decoration:line-through;opacity:.6}
+.lockd .groups{filter:blur(6px);pointer-events:none;user-select:none}
+.lock{position:absolute;inset:90px 0 auto;display:flex;justify-content:center}
+.lock div{background:var(--card);color:var(--ink);border-radius:20px;padding:22px 24px;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.ckbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.prog{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px}
+.ghost{background:#fff;color:#0d1330}
+</style>
+<section class="band ck lockd" id="ck">
+  <div class="wrap">
+    <div class="ckbar">
+      <h2>Checklist survei rumah pertama</h2>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="prog" id="prog"></span><button class="btn ghost" id="copy" type="button">Salin checklist</button></div>
+    </div>
+    <div class="groups" id="groups"></div>
+    <div class="lock" id="lock"><div><b style="font-family:Archivo,Inter,sans-serif;font-size:20px">Terkunci</b><p style="margin:8px 0 14px">Isi nama dan WhatsApp di atas untuk membuka checklist lengkapnya.</p><a class="btn" href="#form">Isi sekarang</a></div></div>
+  </div>
+</section>
+
+<style>
+footer{font-size:14px;color:var(--soft)}
+footer p{max-width:60em;margin:0 0 8px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p id="asumsi"></p>
+    <p>Hasil ini estimasi untuk gambaran awal, bukan persetujuan KPR. Keputusan akhir ada di bank, berdasarkan dokumen dan riwayat kreditmu.</p>
+    <p>@pemudaproperti · Bantu Generasi Muda Punya Rumah Pertama<br>Professional Property Advisor Brighton Real Estate</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== CONFIG: ganti bagian ini dengan data asli ===== */
+const CONFIG={
+  WA:"6282335021553",          // nomor WhatsApp-mu, format 62xxx tanpa + dan spasi
+  BUNGA:8,                     // asumsi bunga rata-rata selama tenor (% per tahun)
+  DSR:0.30,                    // porsi maksimal penghasilan untuk semua cicilan
+  DP_MIN:0.10,                 // DP minimal dari harga rumah
+  BIAYA:0.06,                  // pajak & biaya KPR, perkiraan dari harga rumah
+  SUPABASE_URL:"https://nlkskpfpdlnpfnassynw.supabase.co",
+  SUPABASE_KEY:"sb_publishable_jDz_6VEDERhYWggYKzj3Kw_32efVbc7", // kunci publik, aman: tabel leads hanya boleh diisi (insert), tidak bisa dibaca
+  PROJECTS:[                   // contoh data — ganti dengan project asli
+    {nama:"Cluster Entry A",area:"Sidoarjo",min:550e6,max:900e6,tier:"Entry",note:"Rumah 1–2 lantai, cocok buat rumah pertama, dekat akses tol."},
+    {nama:"Cluster Entry B",area:"Surabaya Barat",min:780e6,max:1.1e9,tier:"Entry",note:"Cluster one gate system, dekat sekolah dan pusat belanja."},
+    {nama:"Residence Utama C",area:"Surabaya Barat",min:1.1e9,max:1.8e9,tier:"Utama",note:"2 lantai, 3 kamar tidur, cocok untuk keluarga muda."},
+    {nama:"Residence Utama D",area:"Surabaya Timur",min:1.3e9,max:2e9,tier:"Utama",note:"Dekat kampus dan kawasan perkantoran."},
+    {nama:"Premium Citraland E",area:"Surabaya Barat",min:2.5e9,max:5e9,tier:"Premium",note:"Kawasan premium dengan fasilitas lengkap."}
+  ]
+};
+/* ====================================================== */
+
+const OPT={
+  inc:[["< Rp 5 jt",4e6],["Rp 5–8 jt",6.5e6],["Rp 8–12 jt",10e6],["Rp 12–18 jt",15e6],["Rp 18–25 jt",21.5e6],["Rp 25–40 jt",32e6],["> Rp 40 jt",45e6]],
+  debt:[["Tidak ada",0],["< Rp 1 jt",5e5],["Rp 1–3 jt",2e6],["Rp 3–5 jt",4e6],["> Rp 5 jt",6e6]],
+  dp:[["< Rp 25 jt",15e6],["Rp 25–50 jt",37.5e6],["Rp 50–100 jt",75e6],["Rp 100–200 jt",150e6],["Rp 200–400 jt",300e6],["> Rp 400 jt",450e6]],
+  when:[["≤ 3 bulan lagi",3],["3–6 bulan lagi",6],["6–12 bulan lagi",12],["Lebih dari 1 tahun",24],["Masih lihat-lihat",36]],
+  area:[["Surabaya Barat"],["Surabaya Timur"],["Sidoarjo"],["Belum tahu"]]
+};
+const DEF={inc:3,debt:0,dp:3,when:2,area:0,tenor:"20",forwho:"Berdua pasangan"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>{if(n>=1e9)return"Rp "+(Math.round(n/1e7)/100).toLocaleString("id-ID")+" M";return"Rp "+Math.round(n/1e6).toLocaleString("id-ID")+" jt"};
+
+let saved={};try{saved=JSON.parse(localStorage.getItem("ckb")||"{}")}catch(e){}
+
+for(const k of ["inc","debt","dp","when","area"]){
+  $(k).innerHTML=OPT[k].map((o,i)=>`<option value="${i}">${o[0]}</option>`).join("");
+  $(k).value=saved[k]??DEF[k];
+}
+const chips=(id,name,vals,def)=>{$(id).innerHTML=vals.map(v=>`<label class="chip"><input type="radio" name="${name}" value="${v[0]}" ${v[0]===def?"checked":""}>${v[1]}</label>`).join("")};
+chips("tenor","tenor",[["10","10 tahun"],["15","15 tahun"],["20","20 tahun"]],saved.tenor||DEF.tenor);
+chips("forwho","forwho",[["Sendiri","Sendiri"],["Berdua pasangan","Berdua pasangan"],["Orang tua / keluarga","Orang tua / keluarga"]],saved.forwho||DEF.forwho);
+for(const k of ["nama","wa","kota"])if(saved[k])$(k).value=saved[k];
+
+const CHECK=[
+  ["Sebelum survei",["Hitung budget total, termasuk pajak & biaya KPR sekitar 5–7% dari harga rumah","Cek riwayat kredit lewat SLIK OJK (iDeb) supaya tidak kaget saat pengajuan","Siapkan dokumen KPR: KTP, KK, NPWP, slip gaji 3 bulan, rekening koran 3 bulan, buku nikah bila ada","Tentukan 3 prioritas utama, misalnya jarak ke kantor, sekolah, atau rumah orang tua","Minta pricelist dan promo terbaru, lalu catat batas waktu promonya"]],
+  ["Lokasi & lingkungan",["Coba waktu tempuh ke kantor di jam sibuk, bukan cuma di akhir pekan","Tanya warga atau satpam soal genangan dan banjir saat hujan deras","Cek akses jalan masuk: muat dua mobil berpapasan atau tidak","Catat fasilitas terdekat: sekolah, rumah sakit, minimarket, tempat ibadah","Cek sistem keamanan cluster: one gate, satpam 24 jam, CCTV","Tanya rencana infrastruktur di sekitar, seperti tol, jalan baru, atau pusat belanja"]],
+  ["Bangunan & spek",["Cocokkan luas tanah dan luas bangunan dengan brosur","Tanya spek asli: struktur, atap, plafon, lantai, kusen, dan sanitair","Tanya bedanya show unit dengan unit yang akan diserahkan","Cek arah hadap, cahaya, dan sirkulasi udara di tiap ruangan","Cek sumber air (PDAM atau sumur) dan daya listrik","Tanya aturan renovasi atau tambah lantai di kemudian hari"]],
+  ["Legalitas & developer",["Tanya status sertifikat: SHM atau HGB, sudah dipecah atau masih induk","Pastikan PBG (dulu IMB) sudah ada atau sedang diproses","Cek rekam jejak developer: project sebelumnya selesai tepat waktu atau tidak","Pahami alur PPJB, AJB, dan kapan serah terima kunci","Tanya bank rekanan KPR dan promo bunganya"]],
+  ["Hitungan & pembayaran",["Booking fee bisa kembali atau tidak bila KPR ditolak","Skema DP: tunai atau bisa dicicil, berapa kali","Bunga fixed berapa tahun, lalu perkiraan cicilan saat floating","Biaya IPL atau iuran lingkungan per bulan","Rincian biaya di luar harga rumah: BPHTB, notaris, provisi, asuransi"]]
+];
+let done=new Set(saved.done||[]);
+const drawCheck=()=>{
+  let n=0;
+  $("groups").innerHTML=CHECK.map((g,gi)=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((t,ti)=>{const id=gi+"-"+ti;n++;return`<label class="it"><input type="checkbox" data-id="${id}" ${done.has(id)?"checked":""}><span>${t}</span></label>`}).join("")}</div>`).join("");
+  $("prog").textContent=done.size+"/"+n+" sudah dicek";
+};
+
+let last={};
+const val=()=>({
+  inc:+$("inc").value,debt:+$("debt").value,dp:+$("dp").value,when:+$("when").value,area:+$("area").value,
+  tenor:document.querySelector("input[name=tenor]:checked").value,
+  forwho:document.querySelector("input[name=forwho]:checked").value,
+  nama:$("nama").value.trim(),wa:$("wa").value.trim(),kota:$("kota").value.trim(),done:[...done]
+});
+
+const calc=()=>{
+  const v=val();
+  try{localStorage.setItem("ckb",JSON.stringify(v))}catch(e){}
+  const inc=OPT.inc[v.inc][1],debt=OPT.debt[v.debt][1],dp=OPT.dp[v.dp][1],months=OPT.when[v.when][1];
+  const n=+v.tenor*12,r=CONFIG.BUNGA/1200;
+  const cic=Math.max(0,inc*CONFIG.DSR-debt);
+  let loan=cic>0?cic*(1-(1+r)**-n)/r:0;
+  let price=Math.min(loan+dp,dp/CONFIG.DP_MIN);
+  loan=Math.max(0,price-dp);
+  const realCic=loan*r/(1-(1+r)**-n);
+  const hi=Math.floor(price/1e7)*1e7,lo=Math.floor(price*0.85/1e7)*1e7;
+  $("range").textContent=rp(lo)+" – "+rp(hi);
+  $("fCic").textContent=rp(realCic).replace(" jt"," jt")+"/bln";
+  $("fLoan").textContent=rp(loan);
+  $("fDp").textContent=rp(dp);
+  $("fFee").textContent="± "+rp(price*CONFIG.BIAYA);
+  const share=Math.round(realCic/inc*100);
+  $("say").textContent=`Dengan tenor ${v.tenor} tahun, cicilannya sekitar ${share}% dari penghasilanmu. Angka ini masih di batas aman yang biasa dipakai bank.`;
+  const w=$("warn");
+  if(cic<=0){w.hidden=false;w.textContent="Cicilan lain yang sedang berjalan sudah memakai porsi aman penghasilanmu. Melunasi sebagian cicilan itu dulu bisa menaikkan kemampuan beli rumahmu cukup besar."}
+  else if(dp/CONFIG.DP_MIN<loan+dp){w.hidden=false;w.textContent="Penghasilanmu sebenarnya cukup untuk rumah yang lebih mahal, tapi dana DP-nya yang membatasi. Tambah DP atau cari project dengan promo DP ringan untuk naik kelas."}
+  else w.hidden=true;
+  const pos=Math.min(price,3e9)/3e9*100;
+  $("pin").style.left=Math.max(6,Math.min(94,pos))+"%";
+  $("pin").textContent="Kamu di sini: "+rp(hi);
+
+  const area=OPT.area[v.area][0];
+  let fit=CONFIG.PROJECTS.filter(p=>p.min<=hi).sort((a,b)=>((b.area===area)-(a.area===area))||(b.min-a.min)).slice(0,3);
+  let stretch=false;
+  if(!fit.length){fit=[...CONFIG.PROJECTS].sort((a,b)=>a.min-b.min).slice(0,1);stretch=true}
+  $("cards").innerHTML=fit.map(p=>`<div class="card"><span class="tag ${p.tier==="Premium"?"p":""}">${esc(p.tier)} · ${esc(p.area)}</span><h3>${esc(p.nama)}</h3><div class="price">Mulai ${rp(p.min)}</div><div>${esc(p.note)}</div>${stretch?'<div class="small">Sedikit di atas budget-mu. Bisa dikejar dengan tambahan DP atau promo developer.</div>':""}</div>`).join("");
+
+  const score=(months<=6&&dp>=hi*CONFIG.DP_MIN)?1:months<=12?2:3;
+  last={v,inc,dp,hi,lo,realCic,score,fit};
+  const msg=`Halo, aku ${v.nama||"-"} dari ${v.kota||"-"}. Barusan cek kemampuan beli rumah:
+• Penghasilan: ${OPT.inc[v.inc][0]}
+• Cicilan lain: ${OPT.debt[v.debt][0]}
+• DP siap: ${OPT.dp[v.dp][0]}
+• Tenor: ${v.tenor} tahun
+• Target beli: ${OPT.when[v.when][0]}
+• Area: ${area}
+• Untuk: ${v.forwho}
+• Hasil: rumah ${rp(lo)} – ${rp(hi)}, cicilan ± ${rp(realCic)}/bln
+Boleh minta info project yang cocok dan Checklist Survei Rumah Pertama?
+#CKB${score}`;
+  $("send").href="https://wa.me/"+CONFIG.WA+"?text="+encodeURIComponent(msg);
+  $("asumsi").textContent=`Asumsi simulasi: bunga rata-rata ${CONFIG.BUNGA}% per tahun selama tenor, total cicilan maksimal ${Math.round(CONFIG.DSR*100)}% penghasilan, DP minimal ${Math.round(CONFIG.DP_MIN*100)}%, pajak & biaya KPR sekitar ${Math.round(CONFIG.BIAYA*100)}% dari harga rumah. Penghasilan dan DP dihitung dari nilai tengah rentang yang dipilih.`;
+};
+
+const unlock=()=>{$("ck").classList.remove("lockd");$("lock").hidden=true;try{localStorage.setItem("ckb_open","1")}catch(e){}};
+try{if(localStorage.getItem("ckb_open")==="1")unlock()}catch(e){}
+
+$("calc").addEventListener("change",calc);
+for(const k of ["nama","wa","kota"])$(k).addEventListener("input",calc);
+$("send").addEventListener("click",e=>{
+  const v=val(),err=$("err");
+  const digits=v.wa.replace(/\D/g,"");
+  let m="";
+  if(!v.nama)m="Isi nama panggilanmu dulu ya.";
+  else if(digits.length<10)m="Nomor WhatsApp-nya belum lengkap.";
+  else if(!$("ok").checked)m="Centang persetujuan dihubungi via WhatsApp dulu ya.";
+  if(m){e.preventDefault();err.hidden=false;err.textContent=m;return}
+  err.hidden=true;
+  try{fetch(CONFIG.SUPABASE_URL+"/rest/v1/leads",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_KEY,Prefer:"return=minimal"},body:JSON.stringify({nama:v.nama.slice(0,80),wa:digits,domisili:v.kota.slice(0,120),penghasilan:OPT.inc[v.inc][0],cicilan_lain:OPT.debt[v.debt][0],dp:OPT.dp[v.dp][0],tenor:v.tenor,target_beli:OPT.when[v.when][0],area:OPT.area[v.area][0],untuk:v.forwho,budget_maks:last.hi,skor:last.score})}).catch(()=>{})}catch(x){}
+  unlock();
+  setTimeout(()=>$("ck").scrollIntoView({behavior:"smooth"}),300);
+});
+$("groups").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?done.add(id):done.delete(id);drawCheck();calc()});
+$("copy").addEventListener("click",async()=>{
+  const t="CHECKLIST SURVEI RUMAH PERTAMA — @pemudaproperti\n\n"+CHECK.map(g=>g[0]+"\n"+g[1].map(x=>"[ ] "+x).join("\n")).join("\n\n");
+  try{await navigator.clipboard.writeText(t);$("copy").textContent="Tersalin"}catch(e){$("copy").textContent="Gagal menyalin"}
+  setTimeout(()=>$("copy").textContent="Salin checklist",1800);
+});
+
+drawCheck();calc();
+}
+</script>
+</body>
+</html>
