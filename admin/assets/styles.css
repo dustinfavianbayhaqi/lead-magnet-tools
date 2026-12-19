@@ -29,8 +29,8 @@ input,select,button{font:inherit;color:inherit}
 .brand b{display:block;font-size:15px;letter-spacing:.04em;line-height:1.2}
 .brand small{opacity:.8;font-size:12px}
 .brand.dark{color:var(--ink);padding:0 0 6px}
-.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#fff;color:var(--navy);font-weight:700;font-size:15px}
-.brand.dark .logo{background:var(--navy);color:#fff}
+.logo{width:40px;height:40px;border-radius:11px;object-fit:cover;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+.brand.dark .logo{box-shadow:none}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
 #nav{display:grid;gap:6px}

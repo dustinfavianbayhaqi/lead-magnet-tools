@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cek kemampuan beli rumah</title>
 <meta name="claude:search" content="Landing page kalkulator kemampuan beli rumah untuk pembeli rumah pertama. Pengunjung memilih penghasilan, DP, tenor dan area, lalu melihat estimasi harga rumah, cicilan dan rekomendasi project. Setelah mengisi nama dan WhatsApp, mereka mendapat checklist survei rumah pertama. Mirip simulasi KPR dan lead magnet properti, dengan warna biru kobalt dan aksen koral.">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:image" content="/assets/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +32,9 @@ select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,la
 <style>
 .hero{background:var(--blue);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.who{font-size:14px;opacity:.85;margin-bottom:14px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:18px}
+.who img{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+.who span{opacity:.9}
 .hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:800}
 .hero p.lead{font-size:18px;max-width:30em;margin:16px 0 0;opacity:.92}
 .house{width:100%;max-width:460px;margin-top:28px;display:block}
@@ -48,7 +53,7 @@ label.chip:has(input:checked){background:var(--blue);border-color:var(--blue);co
 <header class="band hero">
   <div class="wrap">
     <div>
-      <div class="who">@pemudaproperti · Bantu Generasi Muda Punya Rumah Pertama</div>
+      <div class="who"><img src="/assets/logo-256.png" alt="Pemuda Properti" width="44" height="44"><span>@pemudaproperti · Bantu Generasi Muda Punya Rumah Pertama</span></div>
       <h1>Sebenarnya kamu mampu beli rumah harga berapa?</h1>
       <p class="lead">Isi 6 pertanyaan singkat. Kamu langsung tahu kisaran harga rumah yang aman, perkiraan cicilan, dan project di Surabaya–Sidoarjo yang masuk budget.</p>
       <svg class="house" viewBox="0 0 460 300" aria-hidden="true">
