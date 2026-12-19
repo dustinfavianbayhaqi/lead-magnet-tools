@@ -337,7 +337,7 @@ $("send").addEventListener("click",async()=>{
   if(m){err.hidden=false;err.textContent=m;return}
   err.hidden=true;btn.disabled=true;btn.textContent="Mengirim...";
   try{
-    const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/leads",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_KEY,Prefer:"return=minimal"},body:JSON.stringify({nama:v.nama.slice(0,80),wa:digits,domisili:v.kota.slice(0,120),penghasilan:OPT.inc[v.inc][0],cicilan_lain:OPT.debt[v.debt][0],dp:OPT.dp[v.dp][0],tenor:v.tenor,target_beli:OPT.when[v.when][0],area:OPT.area[v.area][0],untuk:v.forwho,budget_maks:last.hi,skor:last.score})});
+    const res=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/leads",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_KEY,Authorization:"Bearer "+CONFIG.SUPABASE_KEY,Prefer:"return=minimal"},body:JSON.stringify({nama:v.nama.slice(0,80),wa:digits,domisili:v.kota.slice(0,120),penghasilan:OPT.inc[v.inc][0],cicilan_lain:OPT.debt[v.debt][0],dp:OPT.dp[v.dp][0],tenor:v.tenor,target_beli:OPT.when[v.when][0],area:OPT.area[v.area][0],untuk:v.forwho,budget_maks:last.hi,skor:last.score,home_affordability_result:$("range").textContent})});
     if(!res.ok)throw new Error(res.status);
   }catch(x){
     btn.disabled=false;btn.textContent="Buka checklist gratis";
